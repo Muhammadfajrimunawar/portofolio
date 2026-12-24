@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Fajri Munawar — Portfolio</title>
+  <title>Muhammad Fajri Munawar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #07111f;
-      --bg-mid: #0d213a;
-      --surface: rgba(255, 255, 255, 0.04);
-      --border: rgba(255, 255, 255, 0.14);
-      --text-main: #f4f7fb;
-      --text-muted: #9fb2c9;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
+      --ink: #08111e;
+      --paper: #f3f1ec;
+      --muted: rgba(243, 241, 236, 0.58);
+      --hairline: rgba(243, 241, 236, 0.22);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -24,295 +25,308 @@
 
     html, body {
       height: 100%;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 80% 20%, #12315a 0%, var(--bg-mid) 35%, var(--bg-dark) 100%);
-      color: var(--text-main);
-      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
     }
 
-    .page-wrapper {
+    .frame {
       height: 100vh;
-      max-width: 1200px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 2rem 3rem;
+      padding: 2.25rem 3.5rem;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .monogram {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 2.25rem;
+    }
+
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s ease;
+    }
+
+    .nav a.active,
+    .nav a:hover {
+      color: var(--paper);
+    }
+
+    .nav a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1.3rem;
+      height: 1.5px;
+      background: var(--paper);
+    }
+
+    /* Editorial Stage */
+    .stage {
+      display: grid;
+      grid-template-columns: 140px 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: center;
+      padding: 2rem 0;
+    }
+
+    .rail {
+      height: 68%;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    /* Navigation */
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand {
-      font-size: 0.95rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      border-right: 1px solid var(--hairline);
+      padding-right: 1.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--text-main);
+      color: var(--muted);
     }
 
-    nav {
-      display: flex;
-      gap: 2rem;
+    .rail span:last-child {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      align-self: flex-start;
     }
 
-    nav a {
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.08em;
+    .hero-copy {
+      padding-right: 1rem;
+    }
+
+    .kicker {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      transition: color 0.25s ease;
-    }
-
-    nav a.active,
-    nav a:hover {
-      color: var(--text-main);
-    }
-
-    /* Main Hero Layout */
-    main {
-      display: grid;
-      grid-template-columns: 1.35fr 0.85fr;
-      gap: 4rem;
-      align-items: center;
-      flex: 1;
-    }
-
-    .eyebrow {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 1.15rem;
     }
 
     h1 {
-      font-size: clamp(2.6rem, 4.8vw, 4.4rem);
-      font-weight: 800;
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      margin-bottom: 1.25rem;
-    }
-
-    .role-title {
-      font-size: 1.1rem;
+      font-family: var(--serif);
+      font-size: clamp(3.4rem, 6.2vw, 5.8rem);
       font-weight: 500;
-      color: #cfe0f5;
-      margin-bottom: 1.5rem;
-      padding-left: 1rem;
-      border-left: 3px solid var(--accent);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.6rem;
     }
 
-    .summary {
-      font-size: 0.98rem;
-      line-height: 1.75;
-      color: var(--text-muted);
+    h1 em {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .lead {
+      font-size: 0.96rem;
+      line-height: 1.85;
+      color: rgba(243, 241, 236, 0.82);
       text-align: justify;
-      max-width: 560px;
+      max-width: 540px;
       margin-bottom: 2.25rem;
     }
 
-    .actions {
+    .cta-line {
       display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.25rem;
     }
 
-    .btn {
-      display: inline-block;
-      padding: 0.85rem 1.75rem;
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .cta-solid {
+      background: var(--paper);
+      color: var(--ink);
       text-decoration: none;
-      border-radius: 4px;
-      transition: all 0.25s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      border: 1px solid var(--accent);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-outline {
-      background-color: transparent;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      border-color: var(--text-main);
-      background-color: rgba(255, 255, 255, 0.05);
-    }
-
-    /* Executive Summary Panel */
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 2.25rem;
-      backdrop-filter: blur(10px);
-    }
-
-    .panel-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin-bottom: 1.5rem;
-      display: block;
-    }
-
-    .info-row {
-      padding: 0.9rem 0;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .info-key {
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-    }
-
-    .info-val {
-      font-size: 0.92rem;
+      padding: 0.95rem 2rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--text-main);
-      text-align: right;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease;
     }
 
-    /* Footer */
-    footer {
+    .cta-solid:hover {
+      opacity: 0.86;
+    }
+
+    .cta-link {
+      color: var(--paper);
+      text-decoration: none;
+      font-size: 0.74rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--paper);
+      padding-bottom: 0.3rem;
+    }
+
+    /* Ledger Column (no box, only rules) */
+    .ledger {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--hairline);
+      padding-left: 2.5rem;
+    }
+
+    .ledger-item {
+      padding: 1.15rem 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .ledger-item:last-child {
+      border-bottom: none;
+    }
+
+    .ledger-label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .ledger-value {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+    }
+
+    /* Footnote */
+    .foot {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    .page-indicator {
-      font-weight: 600;
-      color: var(--text-main);
-      letter-spacing: 0.12em;
-    }
-
-    /* Responsive */
-    @media (max-width: 900px) {
-      .page-wrapper {
+    @media (max-width: 1024px) {
+      .frame {
         height: auto;
         min-height: 100vh;
         padding: 1.5rem;
       }
 
-      header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-      }
-
-      nav {
-        gap: 1.25rem;
-        flex-wrap: wrap;
-      }
-
-      main {
+      .topbar {
         grid-template-columns: 1fr;
-        gap: 2.5rem;
-        padding: 2.5rem 0;
+        gap: 1rem;
+        text-align: center;
       }
 
-      .summary {
+      .nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+      }
+
+      .stage {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .rail {
+        display: none;
+      }
+
+      .ledger {
+        border-left: none;
+        border-top: 1px solid var(--hairline);
+        padding-left: 0;
+        padding-top: 0.5rem;
+      }
+
+      .lead {
         text-align: left;
       }
     }
   </style>
 </head>
 <body>
-  <div class="page-wrapper">
-    <!-- Header / Navigasi 4 Menu -->
-    <header>
-      <div class="brand">Jri Munawar</div>
-      <nav>
-        <a href="#profil" class="active">01 Profil</a>
-        <a href="#pengalaman">02 Pengalaman</a>
-        <a href="#karya">03 Karya & Riset</a>
-        <a href="#kontak">04 Kontak</a>
+  <div class="frame">
+    <header class="topbar">
+      <span>Jakarta — ID</span>
+      <div class="monogram">MFM</div>
+      <nav class="nav">
+        <a href="#profil" class="active">Profil</a>
+        <a href="#pengalaman">Pengalaman</a>
+        <a href="#karya">Karya</a>
+        <a href="#kontak">Kontak</a>
       </nav>
     </header>
 
-    <!-- Konten Utama Halaman 1 -->
-    <main>
-      <section>
-        <div class="eyebrow">Portfolio — Jakarta, Indonesia</div>
-        <h1>Muhammad<br />Fajri Munawar</h1>
-        <div class="role-title">Human Resources Management &amp; Digital Media</div>
-        <p class="summary">
-          Berfokus pada pengelolaan operasional sumber daya manusia yang terstruktur serta pengembangan ekosistem digital yang efisien. Berpengalaman sebagai HR Business Partner (HRBP) sekaligus Founder &amp; Principal Architect di platform INFOTRINK, menggabungkan ketepatan tata kelola SDM dengan solusi antarmuka web modern.
+    <main class="stage">
+      <div class="rail">
+        <span>Vol. 01</span>
+        <span>HR &amp; Media</span>
+      </div>
+
+      <section class="hero-copy">
+        <div class="kicker">Human Resources Management &amp; Digital Media</div>
+        <h1>Muhammad<br />Fajri <em>Munawar</em></h1>
+        <p class="lead">
+          Menyatukan ketertiban tata kelola sumber daya manusia dengan presisi arsitektur media digital. Berpengalaman sebagai HR Business Partner dan Founder &amp; Principal Architect di INFOTRINK.
         </p>
-        <div class="actions">
-          <a href="#pengalaman" class="btn btn-primary">Lihat Pengalaman</a>
-          <a href="#kontak" class="btn btn-outline">Hubungi Saya</a>
+        <div class="cta-line">
+          <a href="#pengalaman" class="cta-solid">Jejak Peran</a>
+          <a href="#kontak" class="cta-link">Korespondensi</a>
         </div>
       </section>
 
-      <aside class="panel">
-        <span class="panel-label">Ringkasan Eksekutif</span>
-        <div class="info-row">
-          <span class="info-key">Peran Utama</span>
-          <span class="info-val">Founder &amp; Principal Architect</span>
+      <aside class="ledger">
+        <div class="ledger-item">
+          <span class="ledger-label">Mandat Utama</span>
+          <span class="ledger-value">Founder &amp; Principal Architect</span>
         </div>
-        <div class="info-row">
-          <span class="info-key">Platform</span>
-          <span class="info-val">infotrink.online</span>
+        <div class="ledger-item">
+          <span class="ledger-label">Ekosistem</span>
+          <span class="ledger-value">infotrink.online</span>
         </div>
-        <div class="info-row">
-          <span class="info-key">Bidang</span>
-          <span class="info-val">HRM &amp; Digital Media</span>
+        <div class="ledger-item">
+          <span class="ledger-label">Kajian Akademik</span>
+          <span class="ledger-value">S1 Manajemen — UBSI</span>
         </div>
-        <div class="info-row">
-          <span class="info-key">Pendidikan</span>
-          <span class="info-val">S1 Manajemen — UBSI</span>
-        </div>
-        <div class="info-row">
-          <span class="info-key">Domisili</span>
-          <span class="info-val">Jakarta, Indonesia</span>
+        <div class="ledger-item">
+          <span class="ledger-label">Basis</span>
+          <span class="ledger-value">Jakarta</span>
         </div>
       </aside>
     </main>
 
-    <!-- Footer -->
-    <footer>
-      <span>&copy; 2026 Muhammad Fajri Munawar</span>
-      <span class="page-indicator">01 / 04</span>
+    <footer class="foot">
+      <span>Muhammad Fajri Munawar</span>
+      <span>Halaman 01 / 04</span>
     </footer>
   </div>
 </body>
