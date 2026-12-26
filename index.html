@@ -1,445 +1,155 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Fajri Munawar — Human Resources Management & Digital Media</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            midnight: '#0A0F1C',
-            surfaceDark: '#111827',
-            borderDark: '#1F2937',
-          }
-        }
-      }
-    }
-  </script>
+  <title>Portfolio — Step 1</title>
   <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --accent: #0b132b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: 'Inter', system-ui, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
     }
-    .grid-line {
-      border-color: rgba(15, 23, 42, 0.12);
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .dark .grid-line {
-      border-color: rgba(255, 255, 255, 0.12);
+
+    .nav {
+      position: sticky;
+      top: 0;
+      background: rgba(246, 247, 249, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
     }
-    .tab-active {
-      background-color: #0A0F1C;
-      color: #FFFFFF;
+
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
-    .dark .tab-active {
-      background-color: #FFFFFF;
-      color: #0A0F1C;
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 15px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .hero {
+      padding: 88px 0 64px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(40px, 6vw, 76px);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+    }
+
+    .hero-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .meta-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .meta-label { color: var(--muted); }
+    .meta-val { font-weight: 600; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; padding-top: 56px; }
+      .nav-links { display: none; }
     }
   </style>
 </head>
-<body class="bg-white text-neutral-900 dark:bg-midnight dark:text-neutral-100 transition-colors duration-300">
-
-  <!-- HEADER / NAVIGATION -->
-  <header class="sticky top-0 z-40 bg-white/90 dark:bg-midnight/90 backdrop-blur-md border-b grid-line">
-    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-4">
-        <a href="#top" class="font-bold tracking-tight text-sm uppercase">Jri Munawar</a>
-        <span class="hidden sm:inline-block h-4 w-px bg-neutral-300 dark:bg-neutral-700"></span>
-        <span class="hidden sm:inline-block font-mono text-xs text-neutral-500 dark:text-neutral-400">
-          Human Resources Management & Digital Media
-        </span>
-      </div>
-
-      <nav class="flex items-center gap-6 text-xs font-medium uppercase tracking-wider">
-        <a href="#fokus" class="hidden md:inline-block hover:opacity-60 transition">Fokus</a>
-        <a href="#karya" class="hidden md:inline-block hover:opacity-60 transition">Karya</a>
-        <a href="#kredensial" class="hidden md:inline-block hover:opacity-60 transition">Profil</a>
-        <button id="themeToggle" type="button" class="font-mono border grid-line px-3 py-1.5 text-[11px] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition">
-          MIDNIGHT
-        </button>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand">PORTFOLIO</div>
+      <nav class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO SECTION -->
-    <section class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32 border-b grid-line">
-      <div class="max-w-4xl">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-6">
-          Jakarta, Indonesia — Portofolio Resmi
-        </p>
-        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6">
-          Muhammad Fajri Munawar
-        </h1>
-        <p class="text-lg sm:text-2xl font-light text-neutral-700 dark:text-neutral-300 leading-relaxed mb-10 max-w-2xl">
-          Founder &amp; Principal Architect — <span class="font-semibold text-neutral-900 dark:text-white">INFOTRINK</span>.
-          Berfokus pada strategi <span class="font-medium text-neutral-900 dark:text-white">Human Resources Management</span>, pengembangan ekosistem digital media, dan arsitektur antarmuka web minimalis.
-        </p>
-
-        <div class="flex flex-wrap gap-4">
-          <a href="#karya" class="px-6 py-3 bg-midnight text-white dark:bg-white dark:text-midnight text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition">
-            Eksplorasi Karya &amp; Ekosistem
-          </a>
-          <a href="#kredensial" class="px-6 py-3 border grid-line text-xs font-semibold uppercase tracking-widest hover:bg-neutral-50 dark:hover:bg-surfaceDark transition">
-            Lihat Riset &amp; Kredensial
-          </a>
-        </div>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">01 / Identity</div>
+        <h1>Visual Systems &amp; Digital Craft</h1>
       </div>
-
-      <!-- QUICK METRICS STRIP -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-8 border-t grid-line">
-        <div>
-          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">01 / STATUS</p>
-          <p class="font-semibold text-sm">HR Management &amp; Media</p>
+      <aside class="hero-panel">
+        <div class="meta-row">
+          <span class="meta-label">Role</span>
+          <span class="meta-val">HR &amp; Digital Media</span>
         </div>
-        <div>
-          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">02 / PLATFORM</p>
-          <p class="font-semibold text-sm">INFOTRINK Ecosystem</p>
+        <div class="meta-row">
+          <span class="meta-label">Base</span>
+          <span class="meta-val">Jakarta</span>
         </div>
-        <div>
-          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">03 / KERANGKA</p>
-          <p class="font-semibold text-sm">36 Unit Operasional (GEINA)</p>
+        <div class="meta-row">
+          <span class="meta-label">Mode</span>
+          <span class="meta-val">Editorial Grid</span>
         </div>
-        <div>
-          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">04 / DOMISILI</p>
-          <p class="font-semibold text-sm">Jakarta, Indonesia</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- HIGHLIGHT & FOKUS (VARIASI LAYOUT: BENTO / EDITORIAL) -->
-    <section id="fokus" class="max-w-6xl mx-auto px-6 py-20 border-b grid-line">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">
-            Struktur &amp; Pilar
-          </p>
-          <h2 class="text-3xl font-bold tracking-tight">Highlight &amp; Fokus Utama</h2>
-        </div>
-
-        <!-- Switcher Layout -->
-        <div class="inline-flex border grid-line p-1 self-start">
-          <button type="button" onclick="switchLayout('bento')" id="btnBento" class="tab-active px-4 py-1.5 text-xs font-mono uppercase transition">
-            Bento Grid
-          </button>
-          <button type="button" onclick="switchLayout('list')" id="btnList" class="px-4 py-1.5 text-xs font-mono uppercase transition hover:opacity-70">
-            Editorial List
-          </button>
-        </div>
-      </div>
-
-      <!-- View 1: Bento Grid -->
-      <div id="viewBento" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="md:col-span-2 border grid-line p-8 bg-neutral-50 dark:bg-surfaceDark flex flex-col justify-between min-h-[220px]">
-          <div class="flex justify-between items-start mb-6">
-            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">INFOTRINK.ONLINE / .ID</span>
-            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">Ecosystem</span>
-          </div>
-          <div>
-            <h3 class="text-2xl font-bold mb-2">INFOTRINK Digital Hub</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
-              Platform terintegrasi yang menyatukan inisiatif digital, portofolio, kanal media sosial, JRI Munawar Group, dan arsitektur GEINIA Nasional dalam satu gerbang yang terstruktur.
-            </p>
-          </div>
-        </div>
-
-        <div class="border grid-line p-8 flex flex-col justify-between min-h-[220px]">
-          <div class="flex justify-between items-start mb-6">
-            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">COMMERCE</span>
-            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">Retail</span>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold mb-2">Lindo Market</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Operasional toko daring komersial di platform Lazada dan ShopTokopedia, termasuk pengelolaan kampanye iklan berbayar.
-            </p>
-          </div>
-        </div>
-
-        <div class="border grid-line p-8 flex flex-col justify-between min-h-[200px]">
-          <div class="flex justify-between items-start mb-6">
-            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">ENTITY</span>
-            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">Group</span>
-          </div>
-          <div>
-            <h3 class="text-xl font-bold mb-2">JRI Munawar Group</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Struktur organisasi induk yang menaungi berbagai lini pengembangan proyek bisnis dan inisiatif digital mandiri.
-            </p>
-          </div>
-        </div>
-
-        <div class="md:col-span-2 border grid-line p-8 flex flex-col justify-between min-h-[200px]">
-          <div class="flex justify-between items-start mb-6">
-            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">PEOPLE OPS &amp; RESEARCH</span>
-            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">HR Management</span>
-          </div>
-          <div>
-            <h3 class="text-2xl font-bold mb-2">Human Resources &amp; Biometric Systems</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
-              Berpengalaman sebagai HR Business Partner (HRBP), administrasi SDM &amp; penggajian, serta riset ilmiah mengenai dampak teknologi presensi biometrik pengenalan wajah terhadap kinerja pegawai.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- View 2: Editorial List -->
-      <div id="viewList" class="hidden border-t grid-line divide-y grid-line">
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-          <span class="md:col-span-2 font-mono text-xs text-neutral-500">01 / ECOSYSTEM</span>
-          <h3 class="md:col-span-4 text-lg font-bold">INFOTRINK Digital Hub</h3>
-          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
-            Hub digital terpadu (infotrink.online / infotrink.id) untuk mengintegrasikan seluruh proyek, media sosial, dan identitas profesional.
-          </p>
-        </div>
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-          <span class="md:col-span-2 font-mono text-xs text-neutral-500">02 / COMMERCE</span>
-          <h3 class="md:col-span-4 text-lg font-bold">Lindo Market</h3>
-          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
-            Operasional storefront e-commerce aktif pada ekosistem Lazada Seller Center dan ShopTokopedia.
-          </p>
-        </div>
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-          <span class="md:col-span-2 font-mono text-xs text-neutral-500">03 / ENTITY</span>
-          <h3 class="md:col-span-4 text-lg font-bold">JRI Munawar Group</h3>
-          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
-            Payung organisasi dan pengembangan inisiatif bisnis di dalam ekosistem INFOTRINK.
-          </p>
-        </div>
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
-          <span class="md:col-span-2 font-mono text-xs text-neutral-500">04 / HR OPS</span>
-          <h3 class="md:col-span-4 text-lg font-bold">Human Resources &amp; Biometric Systems</h3>
-          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
-            Praktik HR Business Partner, manajemen data karyawan, serta penelitian akademik kinerja pegawai di LPP TVRI Jakarta.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SHOWCASE PROYEK & PROTOTIPE WEB -->
-    <section id="karya" class="max-w-6xl mx-auto px-6 py-20 border-b grid-line">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-        <div>
-          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">
-            Arsip Pilihan
-          </p>
-          <h2 class="text-3xl font-bold tracking-tight">Proyek, Prototipe &amp; Riset</h2>
-        </div>
-
-        <!-- Filter Kategori -->
-        <div class="flex flex-wrap gap-2" id="filterBar">
-          <button type="button" data-filter="all" class="filter-btn tab-active px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition">Semua</button>
-          <button type="button" data-filter="prototype" class="filter-btn px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition hover:bg-neutral-100 dark:hover:bg-surfaceDark">Web Prototype</button>
-          <button type="button" data-filter="ecosystem" class="filter-btn px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition hover:bg-neutral-100 dark:hover:bg-surfaceDark">Ekosistem</button>
-          <button type="button" data-filter="research" class="filter-btn px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition hover:bg-neutral-100 dark:hover:bg-surfaceDark">Riset</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectGrid">
-        <!-- Card 1 -->
-        <article data-category="prototype" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
-          onclick="openModal('ASETKU — Digital Asset Vault', 'Web Prototype • 2026', 'Prototipe web single-file untuk manajemen aset digital pribadi yang dilengkapi dasbor berkategori, galeri multi-gambar (hingga 7 foto), pemutar video layar penuh, penyimpanan lokal (localStorage), dan kontrol anti-indeks mesin pencari.')">
-          <div>
-            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
-              <span>WEB PROTOTYPE</span>
-              <span>2026</span>
-            </div>
-            <h3 class="text-xl font-bold mb-2">ASETKU Digital Vault</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Aplikasi web penyimpanan &amp; kurasi aset pribadi single-file dengan galeri terstruktur dan kontrol privasi lokal.
-            </p>
-          </div>
-          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
-        </article>
-
-        <!-- Card 2 -->
-        <article data-category="ecosystem" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
-          onclick="openModal('GEINA / GEINIA Nasional', 'Kerangka Organisasi • 2026', 'Struktur kerangka kerja organisasi dengan 36 unit operasional. Dilengkapi prototipe halaman korporat, portal industri nasional, dan kartu identitas digital lanskap berbasis HTML & CSS murni.')">
-          <div>
-            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
-              <span>EKOSISTEM &amp; STRUKTUR</span>
-              <span>2026</span>
-            </div>
-            <h3 class="text-xl font-bold mb-2">GEINA / GEINIA Nasional</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Arsitektur sistem 36 unit operasional beserta rangkaian prototipe portal web &amp; kartu identitas digital.
-            </p>
-          </div>
-          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
-        </article>
-
-        <!-- Card 3 -->
-        <article data-category="prototype" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
-          onclick="openModal('Dual-Gateway &quot;2 Pintu&quot;', 'Web Prototype • 2026', 'Halaman arahan (landing page) minimalis duotone ketat yang berfungsi sebagai gerbang ganda menghubungkan langsung ke infotrink.online dan hub personal sekunder.')">
-          <div>
-            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
-              <span>WEB PROTOTYPE</span>
-              <span>2026</span>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Dual-Gateway "2 Pintu"</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Landing page duotone kontras tinggi sebagai pintu masuk ganda menuju INFOTRINK dan hub personal.
-            </p>
-          </div>
-          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
-        </article>
-
-        <!-- Card 4 -->
-        <article data-category="research" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
-          onclick="openModal('Riset Teknologi Biometrik LPP TVRI', 'Skripsi &amp; Publikasi JCPA • 2026', 'Penelitian kualitatif deskriptif di Kantor Pusat LPP TVRI Jakarta Pusat mengenai implementasi presensi biometrik face recognition terhadap kinerja pegawai. Dipublikasikan pada Journal of Creative Power and Ambition (JCPA).')">
-          <div>
-            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
-              <span>RISET &amp; PUBLIKASI</span>
-              <span>2026</span>
-            </div>
-            <h3 class="text-xl font-bold mb-2">Biometric Attendance &amp; Employee Performance</h3>
-            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Studi kasus di Kantor Pusat LPP TVRI Jakarta yang dipublikasikan di Journal of Creative Power and Ambition (JCPA).
-            </p>
-          </div>
-          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
-        </article>
-      </div>
-    </section>
-
-    <!-- KREDENSIAL & PERJALANAN -->
-    <section id="kredensial" class="max-w-6xl mx-auto px-6 py-20 border-b grid-line">
-      <div class="mb-12">
-        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">
-          Rekam Jejak
-        </p>
-        <h2 class="text-3xl font-bold tracking-tight">Kredensial &amp; Pengalaman</h2>
-      </div>
-
-      <div class="border-t grid-line divide-y grid-line">
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
-          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">2026 — SEKARANG</div>
-          <div class="md:col-span-5 font-semibold">Founder &amp; Principal Architect</div>
-          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">INFOTRINK Ecosystem &amp; JRI Munawar Group</div>
-        </div>
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
-          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">S/D MEI 2026</div>
-          <div class="md:col-span-5 font-semibold">HR Business Partner (HRBP)</div>
-          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">Pengelolaan SDM, administrasi kepegawaian &amp; operasional</div>
-        </div>
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
-          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">PENDIDIKAN</div>
-          <div class="md:col-span-5 font-semibold">S1 Manajemen</div>
-          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">Universitas Bina Sarana Informatika (UBSI)</div>
-        </div>
-        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
-          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">SERTIFIKASI</div>
-          <div class="md:col-span-5 font-semibold">Kompetensi Profesional &amp; Magang</div>
-          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">MSDM, General Pemasaran, Riset Pasar, Rakamin Academy</div>
-        </div>
-      </div>
+      </aside>
     </section>
   </main>
-
-  <!-- FOOTER -->
-  <footer class="max-w-6xl mx-auto px-6 py-12">
-    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-      <div>
-        <p class="font-bold text-sm uppercase tracking-wider">Muhammad Fajri Munawar</p>
-        <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-          &copy; 2026 INFOTRINK. All rights reserved.
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-6 font-mono text-xs uppercase tracking-wider">
-        <a href="https://youtube.com/@jrimunawar.028" target="_blank" rel="noopener" class="hover:opacity-60 transition">YouTube</a>
-        <a href="https://tiktok.com/@jrimunawar028" target="_blank" rel="noopener" class="hover:opacity-60 transition">TikTok</a>
-        <a href="https://x.com/Jri_munawar" target="_blank" rel="noopener" class="hover:opacity-60 transition">X / Twitter</a>
-        <a href="https://threads.net/@jri_munawar" target="_blank" rel="noopener" class="hover:opacity-60 transition">Threads</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- MODAL DETAIL PROYEK -->
-  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="bg-white dark:bg-surfaceDark border grid-line max-w-lg w-full p-8">
-      <div class="flex justify-between items-start mb-4">
-        <p id="modalMeta" class="font-mono text-xs text-neutral-500 dark:text-neutral-400 uppercase"></p>
-        <button type="button" onclick="closeModal()" class="font-mono text-xs border grid-line px-2 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
-          TUTUP
-        </button>
-      </div>
-      <h3 id="modalTitle" class="text-2xl font-bold mb-4"></h3>
-      <p id="modalDesc" class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed"></p>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE SCRIPT -->
-  <script>
-    // Toggle Theme (Light / Deep Midnight)
-    const themeToggle = document.getElementById('themeToggle');
-    const htmlEl = document.documentElement;
-
-    themeToggle.addEventListener('click', () => {
-      htmlEl.classList.toggle('dark');
-      themeToggle.textContent = htmlEl.classList.contains('dark') ? 'LIGHT' : 'MIDNIGHT';
-    });
-
-    // Switch Layout (Bento Grid vs Editorial List)
-    function switchLayout(mode) {
-      const viewBento = document.getElementById('viewBento');
-      const viewList = document.getElementById('viewList');
-      const btnBento = document.getElementById('btnBento');
-      const btnList = document.getElementById('btnList');
-
-      if (mode === 'bento') {
-        viewBento.classList.remove('hidden');
-        viewList.classList.add('hidden');
-        btnBento.classList.add('tab-active');
-        btnList.classList.remove('tab-active');
-      } else {
-        viewBento.classList.add('hidden');
-        viewList.classList.remove('hidden');
-        btnList.classList.add('tab-active');
-        btnBento.classList.remove('tab-active');
-      }
-    }
-
-    // Filter Proyek
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const projectCards = document.querySelectorAll('.project-card');
-
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filterButtons.forEach(b => b.classList.remove('tab-active'));
-        btn.classList.add('tab-active');
-
-        const filter = btn.dataset.filter;
-        projectCards.forEach(card => {
-          if (filter === 'all' || card.dataset.category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
-        });
-      });
-    });
-
-    // Modal Logic
-    const modal = document.getElementById('projectModal');
-    function openModal(title, meta, desc) {
-      document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalMeta').textContent = meta;
-      document.getElementById('modalDesc').textContent = desc;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList
+</body>
+</html>
