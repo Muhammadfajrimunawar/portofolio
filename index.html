@@ -1,1891 +1,445 @@
-<!doctype html>
-<html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Portofolio Muhammad Fajri Munawar</title>
-    <meta
-      name="description"
-      content="Website portofolio profesional Muhammad Fajri Munawar — Sarjana Manajemen Universitas Bina Sarana Informatika."
-    />
-    <meta property="og:title" content="Portofolio Muhammad Fajri Munawar" />
-    <meta
-      property="og:description"
-      content="Website portofolio profesional Muhammad Fajri Munawar — Sarjana Manajemen Universitas Bina Sarana Informatika."
-    />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#6d080c" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-
-    <style>
-      :root {
-        --brand: #6d080c;
-        --brand-deep: #4c0508;
-        --brand-ink: #460a0d;
-        --brand-muted: rgba(109, 8, 12, 0.72);
-        --brand-line: rgba(109, 8, 12, 0.16);
-        --brand-tint: rgba(109, 8, 12, 0.07);
-        --glass-bg: rgba(255, 253, 251, 0.90);
-        --glass-bg-strong: rgba(255, 254, 253, 0.95);
-        --glass-border: rgba(255, 255, 255, 0.88);
-        --pure-white: #ffffff;
-        --shadow-card: 0 28px 68px rgba(24, 6, 8, 0.30), 0 4px 16px rgba(24, 6, 8, 0.12);
-        --shadow-frame: drop-shadow(0 20px 36px rgba(22, 6, 8, 0.30));
-        --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-        --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
-        --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-        --nav-h: 64px;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-        scroll-snap-type: y proximity;
-        -webkit-text-size-adjust: 100%;
-        background-color: #1f1415;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        min-height: 100svh;
-        font-family: var(--font-body);
-        color: var(--brand-ink);
-        background-color: #1f1415;
-        overflow-x: clip;
-        line-height: 1.6;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-
-      /* Fixed shared desk background with subtle blur and warm atmospheric scrim */
-      .bg-canvas {
-        position: fixed;
-        inset: 0;
-        z-index: -2;
-        overflow: hidden;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(109, 8, 12, 0.42), transparent 55%),
-          linear-gradient(135deg, #2b1d1e 0%, #1d1516 100%);
-        pointer-events: none;
-      }
-
-      .bg-canvas img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        filter: blur(4px) saturate(0.92) brightness(0.88);
-        transform: scale(1.05);
-        display: block;
-      }
-
-      .bg-scrim {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-        pointer-events: none;
-        background: linear-gradient(
-          135deg,
-          rgba(32, 12, 14, 0.46) 0%,
-          rgba(22, 16, 18, 0.30) 48%,
-          rgba(36, 12, 14, 0.48) 100%
-        );
-      }
-
-      /* Accessible focus indicator */
-      :focus-visible {
-        outline: 2.5px solid var(--brand);
-        outline-offset: 3px;
-      }
-
-      /* Scroll progress line at very top */
-      .scroll-progress {
-        position: fixed;
-        top: 0;
-        left: 0;
-        height: 3px;
-        width: 100%;
-        background: linear-gradient(90deg, #9d151b, #6d080c, #d99b9e);
-        transform-origin: left center;
-        transform: scaleX(0);
-        z-index: 60;
-        pointer-events: none;
-        transition: transform 120ms linear;
-      }
-
-      /* Top Navigation Bar — clean 3-zone layout */
-      .site-header {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        z-index: 50;
-        height: var(--nav-h);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding-inline: clamp(16px, 4vw, 40px);
-        background: rgba(24, 10, 12, 0.56);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-        transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
-      }
-
-      .site-header.is-scrolled {
-        background: rgba(24, 10, 12, 0.78);
-        border-bottom-color: rgba(255, 255, 255, 0.22);
-      }
-
-      .header-inner {
-        width: 100%;
-        max-width: 1180px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: clamp(12px, 3vw, 32px);
-      }
-
-      .brand {
-        font-family: var(--font-display);
-        font-size: clamp(0.95rem, 1.3vw, 1.08rem);
-        font-weight: 700;
-        letter-spacing: -0.02em;
-        color: #fff;
-        text-decoration: none;
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-
-      .brand:focus-visible {
-        outline-color: #fff;
-      }
-
-      .site-nav {
-        display: flex;
-        align-items: center;
-        gap: clamp(14px, 2.5vw, 32px);
-        min-width: 0;
-      }
-
-      .nav-link {
-        position: relative;
-        font-family: var(--font-display);
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: rgba(255, 255, 255, 0.82);
-        text-decoration: none;
-        white-space: nowrap;
-        flex-shrink: 0;
-        padding: 8px 2px;
-        transition: color 180ms var(--ease-out);
-      }
-
-      .nav-link::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 2px;
-        height: 2px;
-        border-radius: 2px;
-        background: #ffffff;
-        transform: scaleX(0);
-        transform-origin: center;
-        transition: transform 200ms var(--ease-out);
-      }
-
-      .nav-link:hover,
-      .nav-link[aria-current='true'] {
-        color: #ffffff;
-      }
-
-      .nav-link[aria-current='true']::after,
-      .nav-link:hover::after {
-        transform: scaleX(1);
-      }
-
-      .nav-link:focus-visible {
-        outline-color: #fff;
-      }
-
-      .header-cta {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        min-height: 40px;
-        padding: 8px 18px;
-        border: 1px solid rgba(255, 255, 255, 0.36);
-        border-radius: 999px;
-        background: var(--brand);
-        color: #ffffff;
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-        font-weight: 600;
-        white-space: nowrap;
-        flex-shrink: 0;
-        cursor: pointer;
-        transition:
-          background-color 180ms var(--ease-out),
-          transform 180ms var(--ease-out),
-          border-color 180ms var(--ease-out);
-      }
-
-      .header-cta:hover {
-        background: #870c11;
-        border-color: rgba(255, 255, 255, 0.65);
-        transform: translateY(-1px);
-      }
-
-      .header-cta:active {
-        transform: translateY(0);
-      }
-
-      .header-cta:focus-visible {
-        outline-color: #fff;
-      }
-
-      /* Right-side section indicator rail (desktop only) */
-      .section-rail {
-        position: fixed;
-        right: clamp(14px, 2vw, 28px);
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 40;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 6px;
-        border-radius: 999px;
-        background: rgba(24, 10, 12, 0.42);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-      }
-
-      .rail-btn {
-        width: 32px;
-        height: 32px;
-        border: 0;
-        border-radius: 50%;
-        background: transparent;
-        color: rgba(255, 255, 255, 0.72);
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        font-family: var(--font-display);
-        font-size: 0.72rem;
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-        transition:
-          background-color 180ms var(--ease-out),
-          color 180ms var(--ease-out),
-          transform 180ms var(--ease-out);
-      }
-
-      .rail-btn:hover {
-        background: rgba(255, 255, 255, 0.16);
-        color: #ffffff;
-      }
-
-      .rail-btn[aria-current='true'] {
-        background: #ffffff;
-        color: var(--brand);
-      }
-
-      .rail-btn:focus-visible {
-        outline-color: #fff;
-      }
-
-      .rail-divider {
-        width: 1px;
-        height: 14px;
-        background: rgba(255, 255, 255, 0.24);
-      }
-
-      /* Shared Section Shell */
-      main {
-        position: relative;
-        z-index: 1;
-      }
-
-      .portfolio-section {
-        min-height: 100vh;
-        min-height: 100svh;
-        width: 100%;
-        scroll-snap-align: start;
-        scroll-margin-top: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        padding: calc(var(--nav-h) + 28px) clamp(16px, 4.5vw, 56px) 36px;
-        position: relative;
-      }
-
-      .section-container {
-        width: 100%;
-        max-width: 1160px;
-        margin: 0 auto;
-      }
-
-      /* Reveal animation (compositor-only, accessible default) */
-      .reveal {
-        opacity: 1;
-        transform: translateY(0);
-        transition:
-          opacity 520ms var(--ease-out),
-          transform 520ms var(--ease-out);
-      }
-
-      .js-ready .reveal {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-
-      .js-ready .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* ============================================================
-         SECTION 1 — BERANDA (HERO SLIDE)
-         Faithful to Mockup 1 with chamfered white-framed portrait
-         ============================================================ */
-      .hero-stage {
-        position: relative;
-        display: flex;
-        align-items: center;
-        width: 100%;
-      }
-
-      .hero-card {
-        position: relative;
-        width: 100%;
-        max-width: 1020px;
-        background: var(--glass-bg);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        border: 1.5px solid var(--glass-border);
-        border-radius: 36px;
-        box-shadow: var(--shadow-card);
-        padding: clamp(32px, 4.5vw, 60px) clamp(26px, 4.5vw, 62px);
-        /* Reserve clear space on desktop so overlapping portrait never collides with text */
-        padding-right: clamp(310px, 35vw, 390px);
-        min-height: clamp(430px, 54vh, 520px);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .hero-copy {
-        max-width: 560px;
-        position: relative;
-        z-index: 2;
-      }
-
-      .hero-greeting {
-        margin: 0 0 12px;
-        font-family: var(--font-display);
-        font-size: clamp(1.25rem, 2.2vw, 2.05rem);
-        font-weight: 400;
-        letter-spacing: -0.02em;
-        line-height: 1.25;
-        color: var(--brand);
-      }
-
-      .hero-name {
-        margin: 0 0 22px;
-        font-family: var(--font-display);
-        font-size: clamp(2.2rem, 4.4vw, 3.8rem);
-        font-weight: 800;
-        letter-spacing: -0.035em;
-        line-height: 1.07;
-        color: var(--brand);
-        text-wrap: balance;
-      }
-
-      .hero-edu {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin: 0 0 28px;
-      }
-
-      .hero-university {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.02rem, 1.55vw, 1.42rem);
-        font-weight: 700;
-        letter-spacing: -0.015em;
-        line-height: 1.3;
-        color: var(--brand);
-      }
-
-      .hero-major {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(0.98rem, 1.4vw, 1.3rem);
-        font-weight: 700;
-        letter-spacing: -0.01em;
-        line-height: 1.3;
-        color: var(--brand);
-      }
-
-      .hero-divider {
-        width: 100%;
-        height: 1px;
-        background: var(--brand-line);
-        margin: 0 0 22px;
-        border: 0;
-      }
-
-      .hero-contacts {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 14px 28px;
-      }
-
-      .contact-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        min-height: 44px;
-        padding: 4px 10px 4px 4px;
-        border-radius: 999px;
-        color: var(--brand);
-        text-decoration: none;
-        font-family: var(--font-display);
-        font-size: clamp(0.92rem, 1.1vw, 1.05rem);
-        font-weight: 500;
-        letter-spacing: -0.01em;
-        font-variant-numeric: tabular-nums;
-        transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
-      }
-
-      .contact-chip:hover {
-        background: var(--brand-tint);
-        transform: translateY(-1px);
-      }
-
-      .contact-icon {
-        width: 38px;
-        height: 38px;
-        border-radius: 50%;
-        background: var(--brand);
-        color: #ffffff;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-        box-shadow: 0 6px 14px rgba(109, 8, 12, 0.25);
-        transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
-      }
-
-      .contact-chip:hover .contact-icon {
-        background: #870c11;
-        transform: scale(1.04);
-      }
-
-      .contact-text {
-        white-space: nowrap;
-      }
-
-      /* Signature chamfered portrait frame overlapping the right edge of hero card */
-      .hero-portrait-wrap {
-        position: absolute;
-        right: 0;
-        top: 50%;
-        transform: translateY(-50%);
-        width: clamp(320px, 37vw, 445px);
-        z-index: 4;
-        filter: var(--shadow-frame);
-        transition: transform 280ms var(--ease-out);
-      }
-
-      .hero-portrait-wrap:hover {
-        transform: translateY(calc(-50% - 3px));
-      }
-
-      .hero-portrait-svg {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      /* Scroll cue button centered neatly below card */
-      .section-cue-row {
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        margin-top: clamp(22px, 3.2vh, 36px);
-      }
-
-      .scroll-cue {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        min-height: 44px;
-        padding: 10px 20px;
-        border: 1px solid rgba(255, 255, 255, 0.34);
-        border-radius: 999px;
-        background: rgba(24, 10, 12, 0.50);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        color: #ffffff;
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-        font-weight: 600;
-        letter-spacing: 0.01em;
-        cursor: pointer;
-        white-space: nowrap;
-        transition:
-          background-color 180ms var(--ease-out),
-          border-color 180ms var(--ease-out),
-          transform 180ms var(--ease-out);
-      }
-
-      .scroll-cue:hover {
-        background: var(--brand);
-        border-color: rgba(255, 255, 255, 0.65);
-        transform: translateY(-2px);
-      }
-
-      .scroll-cue:focus-visible {
-        outline-color: #fff;
-      }
-
-      .cue-arrow {
-        display: inline-flex;
-        transition: transform 200ms var(--ease-out);
-      }
-
-      .scroll-cue:hover .cue-arrow--down {
-        transform: translateY(3px);
-      }
-
-      .scroll-cue:hover .cue-arrow--up {
-        transform: translateY(-3px);
-      }
-
-      /* ============================================================
-         SECTION 2 — TENTANG SAYA (ABOUT SLIDE)
-         Faithful to Mockup 2 with chamfered white-bordered banner
-         and clean non-overlapping prose card below
-         ============================================================ */
-      .about-stage {
-        position: relative;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      /* Top chamfered banner container */
-      .about-banner {
-        position: relative;
-        width: 100%;
-        z-index: 3;
-        filter: var(--shadow-frame);
-      }
-
-      .about-banner-svg {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-
-      .about-banner-title {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        /* Slightly shift up so it balances squarely inside the main wide bar above the notch */
-        padding: 0 8% 4.8%;
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.65rem, 4.1vw, 3.35rem);
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        line-height: 1.05;
-        color: var(--brand);
-        text-transform: uppercase;
-        text-align: center;
-        text-wrap: balance;
-        text-shadow: 0 2px 18px rgba(255, 255, 255, 0.92), 0 0 2px rgba(255, 255, 255, 0.95);
-        pointer-events: none;
-      }
-
-      /* Mobile-friendly chamfered banner fallback shown below 640px for ideal proportions */
-      .about-banner-mobile {
-        display: none;
-        position: relative;
-        width: 100%;
-        min-height: 158px;
-        border-radius: 26px;
-        border: 5px solid #ffffff;
-        overflow: hidden;
-        box-shadow: 0 18px 40px rgba(22, 6, 8, 0.28);
-        align-items: center;
-        justify-content: center;
-        padding: 28px 20px;
-        background: #efe6dc;
-      }
-
-      .about-banner-mobile img {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 45%;
-      }
-
-      .about-banner-mobile::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-          ellipse 72% 70% at 50% 50%,
-          rgba(255, 255, 255, 0.88) 0%,
-          rgba(255, 255, 255, 0.62) 56%,
-          rgba(255, 255, 255, 0.26) 100%
-        );
-      }
-
-      .about-banner-mobile h2 {
-        position: relative;
-        z-index: 2;
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(1.75rem, 6.2vw, 2.35rem);
-        font-weight: 800;
-        letter-spacing: 0.04em;
-        color: var(--brand);
-        text-transform: uppercase;
-        text-align: center;
-      }
-
-      /* Frosted prose card cleanly seated below banner — zero overlap with notch or border */
-      .about-card {
-        position: relative;
-        z-index: 2;
-        width: min(94%, 1040px);
-        margin-top: clamp(-52px, -4.4vw, -30px);
-        background: var(--glass-bg-strong);
-        backdrop-filter: blur(22px);
-        -webkit-backdrop-filter: blur(22px);
-        border: 1.5px solid var(--glass-border);
-        border-radius: 0 0 34px 34px;
-        box-shadow: var(--shadow-card);
-        padding: clamp(68px, 7.2vw, 96px) clamp(26px, 5vw, 68px) clamp(32px, 4vw, 52px);
-      }
-
-      .about-p1-wrap {
-        display: flex;
-        justify-content: flex-end;
-        margin-bottom: clamp(20px, 2.6vw, 30px);
-      }
-
-      .about-text {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: clamp(0.98rem, 1.38vw, 1.22rem);
-        font-weight: 500;
-        line-height: 1.72;
-        letter-spacing: -0.005em;
-        color: var(--brand);
-      }
-
-      .about-text--lead {
-        max-width: 660px;
-        text-align: right;
-      }
-
-      .about-text--body {
-        max-width: 100%;
-        text-align: left;
-      }
-
-      .about-meta {
-        margin-top: clamp(24px, 3vw, 34px);
-        padding-top: 20px;
-        border-top: 1px solid var(--brand-line);
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px 24px;
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-        font-weight: 600;
-        color: var(--brand-muted);
-      }
-
-      .about-meta-list {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px 12px;
-      }
-
-      .about-sep {
-        color: rgba(109, 8, 12, 0.35);
-        user-select: none;
-      }
-
-      .about-meta-cta {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 36px;
-        padding: 4px 2px;
-        border: 0;
-        background: transparent;
-        color: var(--brand);
-        font-family: var(--font-display);
-        font-size: 0.875rem;
-        font-weight: 700;
-        cursor: pointer;
-        text-decoration: none;
-        white-space: nowrap;
-        border-bottom: 1.5px solid transparent;
-        transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
-      }
-
-      .about-meta-cta:hover {
-        border-bottom-color: var(--brand);
-        transform: translateX(2px);
-      }
-
-      /* Footer line inside page flow — clean and minimal */
-      .site-footer {
-        position: relative;
-        z-index: 2;
-        padding: 16px clamp(16px, 4vw, 40px) 28px;
-        text-align: center;
-        font-family: var(--font-display);
-        font-size: 0.82rem;
-        color: rgba(255, 255, 255, 0.78);
-      }
-
-      /* ============================================================
-         CONTACT DIALOG MODAL
-         ============================================================ */
-      .modal-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 80;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        background: rgba(18, 6, 8, 0.62);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 200ms var(--ease-out), visibility 200ms var(--ease-out);
-      }
-
-      .modal-backdrop.is-open {
-        opacity: 1;
-        visibility: visible;
-      }
-
-      .modal-panel {
-        width: 100%;
-        max-width: 460px;
-        background: #fffdfb;
-        border: 1.5px solid rgba(255, 255, 255, 0.9);
-        border-radius: 28px;
-        box-shadow: 0 32px 80px rgba(18, 6, 8, 0.42);
-        padding: 28px;
-        transform: translateY(14px) scale(0.98);
-        transition: transform 220ms var(--ease-out);
-      }
-
-      .modal-backdrop.is-open .modal-panel {
-        transform: translateY(0) scale(1);
-      }
-
-      .modal-head {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 16px;
-        margin-bottom: 20px;
-      }
-
-      .modal-title {
-        margin: 0 0 4px;
-        font-family: var(--font-display);
-        font-size: 1.35rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: var(--brand);
-      }
-
-      .modal-sub {
-        margin: 0;
-        font-size: 0.92rem;
-        color: var(--brand-muted);
-      }
-
-      .modal-close {
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--brand-line);
-        border-radius: 50%;
-        background: transparent;
-        color: var(--brand);
-        display: grid;
-        place-items: center;
-        cursor: pointer;
-        flex-shrink: 0;
-        transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-      }
-
-      .modal-close:hover {
-        background: var(--brand);
-        color: #ffffff;
-      }
-
-      .modal-list {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .modal-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 14px 16px;
-        border: 1px solid var(--brand-line);
-        border-radius: 18px;
-        background: rgba(109, 8, 12, 0.03);
-      }
-
-      .modal-item-link {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        min-width: 0;
-        text-decoration: none;
-        color: var(--brand);
-        flex: 1;
-      }
-
-      .modal-item-meta {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-      }
-
-      .modal-item-label {
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--brand-muted);
-      }
-
-      .modal-item-value {
-        font-family: var(--font-display);
-        font-size: 0.94rem;
-        font-weight: 700;
-        color: var(--brand);
-        font-variant-numeric: tabular-nums;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .copy-btn {
-        min-height: 36px;
-        padding: 6px 14px;
-        border: 1px solid var(--brand-line);
-        border-radius: 999px;
-        background: #ffffff;
-        color: var(--brand);
-        font-family: var(--font-display);
-        font-size: 0.8rem;
-        font-weight: 700;
-        cursor: pointer;
-        white-space: nowrap;
-        flex-shrink: 0;
-        transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
-      }
-
-      .copy-btn:hover {
-        background: var(--brand);
-        color: #ffffff;
-        border-color: var(--brand);
-      }
-
-      .modal-wa-btn {
-        margin-top: 16px;
-        width: 100%;
-        min-height: 46px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        border: 0;
-        border-radius: 14px;
-        background: var(--brand);
-        color: #ffffff;
-        font-family: var(--font-display);
-        font-size: 0.94rem;
-        font-weight: 700;
-        text-decoration: none;
-        cursor: pointer;
-        transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
-      }
-
-      .modal-wa-btn:hover {
-        background: #870c11;
-        transform: translateY(-1px);
-      }
-
-      /* Subtle confirmation toast */
-      .toast {
-        position: fixed;
-        bottom: 24px;
-        left: 50%;
-        transform: translate(-50%, 16px);
-        z-index: 95;
-        padding: 10px 18px;
-        border-radius: 999px;
-        background: #240709;
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.24);
-        font-family: var(--font-display);
-        font-size: 0.86rem;
-        font-weight: 600;
-        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.34);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), visibility 200ms var(--ease-out);
-      }
-
-      .toast.is-visible {
-        opacity: 1;
-        visibility: visible;
-        transform: translate(-50%, 0);
-      }
-
-      /* ============================================================
-         RESPONSIVE BREAKPOINTS
-         Ensures zero overlap, clipping, or collision across devices
-         ============================================================ */
-      @media (max-width: 1180px) {
-        .hero-card {
-          max-width: 100%;
-          padding-right: clamp(305px, 38vw, 395px);
-        }
-
-        .hero-portrait-wrap {
-          right: 0;
-          width: clamp(280px, 34vw, 370px);
-        }
-
-        .section-rail {
-          display: none;
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Fajri Munawar — Human Resources Management & Digital Media</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            midnight: '#0A0F1C',
+            surfaceDark: '#111827',
+            borderDark: '#1F2937',
+          }
         }
       }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .grid-line {
+      border-color: rgba(15, 23, 42, 0.12);
+    }
+    .dark .grid-line {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .tab-active {
+      background-color: #0A0F1C;
+      color: #FFFFFF;
+    }
+    .dark .tab-active {
+      background-color: #FFFFFF;
+      color: #0A0F1C;
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 dark:bg-midnight dark:text-neutral-100 transition-colors duration-300">
 
-      @media (max-width: 899px) {
-        html {
-          scroll-snap-type: none;
-        }
-
-        .hero-stage {
-          flex-direction: column;
-        }
-
-        .hero-card {
-          max-width: 640px;
-          padding: 32px clamp(22px, 5vw, 40px) 36px;
-          min-height: 0;
-          align-items: center;
-          text-align: center;
-          border-radius: 30px;
-        }
-
-        .hero-portrait-wrap {
-          position: relative;
-          right: auto;
-          top: auto;
-          transform: none;
-          width: min(100%, 310px);
-          margin: 0 auto 18px;
-          order: -1;
-        }
-
-        .hero-portrait-wrap:hover {
-          transform: none;
-        }
-
-        .hero-copy {
-          max-width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-        }
-
-        .hero-contacts {
-          justify-content: center;
-          gap: 10px 20px;
-        }
-
-        .about-card {
-          width: min(96%, 680px);
-          padding: clamp(54px, 8vw, 72px) clamp(22px, 5vw, 40px) 34px;
-        }
-
-        .about-p1-wrap {
-          justify-content: flex-start;
-        }
-
-        .about-text--lead {
-          max-width: 100%;
-          text-align: left;
-        }
-
-        .about-meta {
-          justify-content: center;
-          text-align: center;
-        }
-
-        .about-meta-list {
-          justify-content: center;
-        }
-      }
-
-      @media (max-width: 639px) {
-        :root {
-          --nav-h: 58px;
-        }
-
-        .portfolio-section {
-          padding: calc(var(--nav-h) + 20px) 16px 28px;
-          min-height: auto;
-        }
-
-        #beranda {
-          min-height: 100svh;
-        }
-
-        .brand {
-          font-size: 0.92rem;
-          max-width: 44vw;
-          overflow: hidden;
-          text-overflow: ellipsis;
-        }
-
-        .site-nav {
-          gap: 12px;
-        }
-
-        .nav-link {
-          font-size: 0.82rem;
-          padding: 8px 0;
-        }
-
-        .header-cta {
-          min-height: 36px;
-          padding: 6px 13px;
-          font-size: 0.8rem;
-        }
-
-        .hero-card {
-          padding: 24px 18px 28px;
-          border-radius: 26px;
-        }
-
-        .hero-portrait-wrap {
-          width: min(100%, 248px);
-          margin-bottom: 14px;
-        }
-
-        .hero-greeting {
-          font-size: 1.08rem;
-          margin-bottom: 8px;
-        }
-
-        .hero-name {
-          font-size: clamp(1.85rem, 8.2vw, 2.35rem);
-          margin-bottom: 14px;
-        }
-
-        .hero-edu {
-          margin-bottom: 20px;
-        }
-
-        .hero-contacts {
-          flex-direction: column;
-          align-items: stretch;
-          width: 100%;
-          gap: 8px;
-        }
-
-        .contact-chip {
-          justify-content: center;
-          padding: 6px 12px;
-          border-radius: 14px;
-          background: rgba(109, 8, 12, 0.045);
-          width: 100%;
-        }
-
-        .contact-text {
-          white-space: normal;
-          word-break: break-word;
-          font-size: 0.9rem;
-        }
-
-        .contact-icon {
-          width: 34px;
-          height: 34px;
-        }
-
-        /* Switch panoramic SVG banner to tall legible chamfered mobile banner */
-        .about-banner {
-          display: none;
-        }
-
-        .about-banner-mobile {
-          display: flex;
-        }
-
-        .about-card {
-          width: 100%;
-          margin-top: -18px;
-          border-radius: 0 0 26px 26px;
-          padding: 38px 20px 28px;
-        }
-
-        .about-text {
-          font-size: 0.96rem;
-          line-height: 1.68;
-        }
-
-        .modal-panel {
-          padding: 22px 18px;
-          border-radius: 24px;
-        }
-
-        .modal-item {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .copy-btn {
-          align-self: flex-end;
-        }
-      }
-
-      /* Short landscape screens (phones rotated sideways / compact laptops) */
-      @media (max-height: 680px) and (min-width: 900px) {
-        .portfolio-section {
-          padding-top: calc(var(--nav-h) + 16px);
-          padding-bottom: 20px;
-        }
-
-        .hero-card {
-          min-height: 360px;
-          padding-top: 28px;
-          padding-bottom: 28px;
-        }
-
-        .hero-portrait-wrap {
-          width: 320px;
-        }
-
-        .about-card {
-          padding-top: 62px;
-          padding-bottom: 28px;
-        }
-      }
-
-      @media (max-width: 400px) {
-        .site-nav {
-          display: none;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        *,
-        *::before,
-        *::after {
-          transition-duration: 0.01ms !important;
-          animation-duration: 0.01ms !important;
-        }
-
-        .js-ready .reveal {
-          opacity: 1;
-          transform: none;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- Reading / scroll progress bar -->
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-
-    <!-- Fixed atmospheric background image (desk, laptop, calculator, charts) -->
-    <div class="bg-canvas" aria-hidden="true">
-      <img
-        src="/assets/aistudio/Selamat_datang_20261226_232344_0000_465a2da5.png"
-        alt=""
-        loading="eager"
-        decoding="async"
-        onerror="this.style.display='none'"
-      />
-    </div>
-    <div class="bg-scrim" aria-hidden="true"></div>
-
-    <!-- Top Navigation Bar (clean 3-zone contract) -->
-    <header class="site-header" id="siteHeader">
-      <div class="header-inner">
-        <a href="#beranda" class="brand" data-scroll-to="beranda">Fajri Munawar</a>
-
-        <nav class="site-nav" aria-label="Navigasi utama">
-          <a href="#beranda" class="nav-link" data-nav="beranda" aria-current="true">Beranda</a>
-          <a href="#tentang-saya" class="nav-link" data-nav="tentang-saya">Tentang Saya</a>
-        </nav>
-
-        <button type="button" class="header-cta" id="openContactBtn" aria-haspopup="dialog" aria-controls="contactModal">
-          Hubungi
-        </button>
+  <!-- HEADER / NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-midnight/90 backdrop-blur-md border-b grid-line">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="#top" class="font-bold tracking-tight text-sm uppercase">Jri Munawar</a>
+        <span class="hidden sm:inline-block h-4 w-px bg-neutral-300 dark:bg-neutral-700"></span>
+        <span class="hidden sm:inline-block font-mono text-xs text-neutral-500 dark:text-neutral-400">
+          Human Resources Management & Digital Media
+        </span>
       </div>
-    </header>
 
-    <!-- Desktop Section Navigation Rail (mouse, keyboard, click friendly) -->
-    <aside class="section-rail" aria-label="Navigasi halaman">
-      <button type="button" class="rail-btn" id="railPrev" title="Bagian sebelumnya (Arrow Up)" aria-label="Ke bagian sebelumnya">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m18 15-6-6-6 6" />
-        </svg>
-      </button>
-      <div class="rail-divider" aria-hidden="true"></div>
-      <button type="button" class="rail-btn" data-rail="beranda" aria-current="true" aria-label="Lompat ke Beranda">01</button>
-      <button type="button" class="rail-btn" data-rail="tentang-saya" aria-label="Lompat ke Tentang Saya">02</button>
-      <div class="rail-divider" aria-hidden="true"></div>
-      <button type="button" class="rail-btn" id="railNext" title="Bagian berikutnya (Arrow Down)" aria-label="Ke bagian berikutnya">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="m6 9 6 6 6-6" />
-        </svg>
-      </button>
-    </aside>
+      <nav class="flex items-center gap-6 text-xs font-medium uppercase tracking-wider">
+        <a href="#fokus" class="hidden md:inline-block hover:opacity-60 transition">Fokus</a>
+        <a href="#karya" class="hidden md:inline-block hover:opacity-60 transition">Karya</a>
+        <a href="#kredensial" class="hidden md:inline-block hover:opacity-60 transition">Profil</a>
+        <button id="themeToggle" type="button" class="font-mono border grid-line px-3 py-1.5 text-[11px] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition">
+          MIDNIGHT
+        </button>
+      </nav>
+    </div>
+  </header>
 
-    <main>
-      <!-- ============================================================
-           BAGIAN 1: BERANDA / HERO SLIDE
-           ============================================================ -->
-      <section class="portfolio-section" id="beranda" aria-label="Beranda Portofolio">
-        <div class="section-container">
-          <div class="hero-stage reveal is-visible">
-            <div class="hero-card">
-              <!-- Signature chamfered portrait frame overlapping the right edge on desktop -->
-              <div class="hero-portrait-wrap">
-                <svg
-                  class="hero-portrait-svg"
-                  viewBox="0 0 440 520"
-                  role="img"
-                  aria-label="Foto Muhammad Fajri Munawar mengenakan kemeja merah marun di ruang kerja bersama laptop"
-                >
-                  <defs>
-                    <clipPath id="portraitClip">
-                      <path
-                        d="M 44 16 L 260 16 Q 282 16 298 32 L 412 146 Q 426 160 426 184 L 426 322 Q 426 356 392 356 L 366 356 Q 332 356 332 390 L 332 470 Q 332 504 298 504 L 48 504 Q 14 504 14 470 L 14 48 Q 14 16 44 16 Z"
-                      />
-                    </clipPath>
-                    <linearGradient id="portraitFallback" x1="0" y1="0" x2="1" y2="1">
-                      <stop offset="0%" stop-color="#f3ebe9" />
-                      <stop offset="100%" stop-color="#dfc9ca" />
-                    </linearGradient>
-                  </defs>
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-6 pt-20 pb-24 md:pt-28 md:pb-32 border-b grid-line">
+      <div class="max-w-4xl">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-6">
+          Jakarta, Indonesia — Portofolio Resmi
+        </p>
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] mb-6">
+          Muhammad Fajri Munawar
+        </h1>
+        <p class="text-lg sm:text-2xl font-light text-neutral-700 dark:text-neutral-300 leading-relaxed mb-10 max-w-2xl">
+          Founder &amp; Principal Architect — <span class="font-semibold text-neutral-900 dark:text-white">INFOTRINK</span>.
+          Berfokus pada strategi <span class="font-medium text-neutral-900 dark:text-white">Human Resources Management</span>, pengembangan ekosistem digital media, dan arsitektur antarmuka web minimalis.
+        </p>
 
-                  <!-- Fallback background behind photo -->
-                  <path
-                    d="M 44 16 L 260 16 Q 282 16 298 32 L 412 146 Q 426 160 426 184 L 426 322 Q 426 356 392 356 L 366 356 Q 332 356 332 390 L 332 470 Q 332 504 298 504 L 48 504 Q 14 504 14 470 L 14 48 Q 14 16 44 16 Z"
-                    fill="url(#portraitFallback)"
-                  />
-
-                  <!-- Real user photo mathematically framed right on the subject & whiteboard -->
-                  <g clip-path="url(#portraitClip)">
-                    <image
-                      href="/assets/aistudio/file_0000000017089211a7162162a2164598_98814db9.png"
-                      x="-252"
-                      y="-4"
-                      width="690"
-                      height="518"
-                      preserveAspectRatio="xMidYMid slice"
-                    />
-                  </g>
-
-                  <!-- Crisp pure-white thick geometric border matching the reference mockup -->
-                  <path
-                    d="M 44 16 L 260 16 Q 282 16 298 32 L 412 146 Q 426 160 426 184 L 426 322 Q 426 356 392 356 L 366 356 Q 332 356 332 390 L 332 470 Q 332 504 298 504 L 48 504 Q 14 504 14 470 L 14 48 Q 14 16 44 16 Z"
-                    fill="none"
-                    stroke="#ffffff"
-                    stroke-width="12"
-                    stroke-linejoin="round"
-                  />
-                </svg>
-              </div>
-
-              <!-- Left Typography Stack -->
-              <div class="hero-copy">
-                <p class="hero-greeting">Selamat datang Portofolio</p>
-                <h1 class="hero-name">Muhammad Fajri Munawar</h1>
-
-                <div class="hero-edu">
-                  <p class="hero-university">Universitas Bina Sarana Informatika</p>
-                  <p class="hero-major">Jurusan Manajemen</p>
-                </div>
-
-                <hr class="hero-divider" />
-
-                <div class="hero-contacts">
-                  <a
-                    href="mailto:muhfajrimunawar@gmail.com"
-                    class="contact-chip"
-                    title="Kirim email ke muhfajrimunawar@gmail.com"
-                  >
-                    <span class="contact-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect width="20" height="16" x="2" y="4" rx="2" />
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                      </svg>
-                    </span>
-                    <span class="contact-text">muhfajrimunawar@gmail.com</span>
-                  </a>
-
-                  <a
-                    href="tel:+6282254512722"
-                    class="contact-chip"
-                    title="Hubungi 0822-5451-2722"
-                  >
-                    <span class="contact-icon" aria-hidden="true">
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
-                      </svg>
-                    </span>
-                    <span class="contact-text">0822-5451-2722</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="section-cue-row">
-            <button type="button" class="scroll-cue" data-scroll-to="tentang-saya">
-              <span>Tentang Saya</span>
-              <span class="cue-arrow cue-arrow--down" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 5v14" />
-                  <path d="m19 12-7 7-7-7" />
-                </svg>
-              </span>
-            </button>
-          </div>
+        <div class="flex flex-wrap gap-4">
+          <a href="#karya" class="px-6 py-3 bg-midnight text-white dark:bg-white dark:text-midnight text-xs font-semibold uppercase tracking-widest hover:opacity-85 transition">
+            Eksplorasi Karya &amp; Ekosistem
+          </a>
+          <a href="#kredensial" class="px-6 py-3 border grid-line text-xs font-semibold uppercase tracking-widest hover:bg-neutral-50 dark:hover:bg-surfaceDark transition">
+            Lihat Riset &amp; Kredensial
+          </a>
         </div>
-      </section>
+      </div>
 
-      <!-- ============================================================
-           BAGIAN 2: TENTANG SAYA
-           ============================================================ -->
-      <section class="portfolio-section" id="tentang-saya" aria-labelledby="heading-tentang-saya">
-        <div class="section-container">
-          <div class="about-stage reveal">
-            <!-- Desktop & Tablet Panoramic Chamfered Banner -->
-            <div class="about-banner">
-              <svg
-                class="about-banner-svg"
-                viewBox="0 0 1160 320"
-                role="img"
-                aria-label="Banner Tentang Saya dengan latar sketsa perencanaan di atas meja kayu"
-              >
-                <defs>
-                  <clipPath id="bannerClip">
-                    <path
-                      d="M 122 14 L 1112 14 Q 1146 14 1146 48 L 1146 208 Q 1146 242 1112 242 L 344 242 Q 312 242 294 268 L 284 282 Q 266 306 234 306 L 48 306 Q 14 306 14 272 L 14 134 Q 14 106 34 86 L 88 30 Q 104 14 122 14 Z"
-                    />
-                  </clipPath>
-                  <radialGradient id="titlePaperGlow" cx="50%" cy="42%" r="36%">
-                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
-                    <stop offset="68%" stop-color="#ffffff" stop-opacity="0.40" />
-                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-                  </radialGradient>
-                  <linearGradient id="bannerFallback" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f2e9df" />
-                    <stop offset="100%" stop-color="#dfd0bf" />
-                  </linearGradient>
-                </defs>
-
-                <!-- Fallback surface -->
-                <path
-                  d="M 122 14 L 1112 14 Q 1146 14 1146 48 L 1146 208 Q 1146 242 1112 242 L 344 242 Q 312 242 294 268 L 284 282 Q 266 306 234 306 L 48 306 Q 14 306 14 272 L 14 134 Q 14 106 34 86 L 88 30 Q 104 14 122 14 Z"
-                  fill="url(#bannerFallback)"
-                />
-
-                <g clip-path="url(#bannerClip)">
-                  <image
-                    href="/assets/aistudio/Selamat_datang_20261226_232416_0000_87903789.png"
-                    x="0"
-                    y="-220"
-                    width="1160"
-                    height="774"
-                    preserveAspectRatio="xMidYMid slice"
-                  />
-                  <!-- Soft luminous veil under the title for crisp WCAG contrast -->
-                  <rect x="0" y="0" width="1160" height="320" fill="url(#titlePaperGlow)" />
-                </g>
-
-                <!-- Crisp white thick geometric border -->
-                <path
-                  d="M 122 14 L 1112 14 Q 1146 14 1146 48 L 1146 208 Q 1146 242 1112 242 L 344 242 Q 312 242 294 268 L 284 282 Q 266 306 234 306 L 48 306 Q 14 306 14 272 L 14 134 Q 14 106 34 86 L 88 30 Q 104 14 122 14 Z"
-                  fill="none"
-                  stroke="#ffffff"
-                  stroke-width="11"
-                  stroke-linejoin="round"
-                />
-              </svg>
-
-              <h2 class="about-banner-title" id="heading-tentang-saya">Tentang Saya</h2>
-            </div>
-
-            <!-- Mobile Dedicated Banner -->
-            <div class="about-banner-mobile" aria-hidden="true">
-              <img
-                src="/assets/aistudio/Selamat_datang_20261226_232416_0000_87903789.png"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                onerror="this.style.display='none'"
-              />
-              <h2>Tentang Saya</h2>
-            </div>
-
-            <!-- Frosted Glass Biography Card -->
-            <div class="about-card">
-              <div class="about-p1-wrap">
-                <p class="about-text about-text--lead">
-                  Saya merupakan lulusan Sarjana Manajemen dari Universitas Bina Sarana Informatika
-                  dengan ketertarikan pada bidang bisnis, manajemen, investasi, dan teknologi.
-                  Memiliki perhatian terhadap perkembangan ilmu pengetahuan serta berbagai hal
-                  yang dapat memberikan wawasan baru dalam kehidupan maupun dunia usaha.
-                </p>
-              </div>
-
-              <p class="about-text about-text--body">
-                Bagi saya, proses belajar tidak berhenti setelah menyelesaikan pendidikan formal.
-                Setiap kesempatan merupakan bagian dari proses untuk memperluas pemahaman,
-                mengembangkan kemampuan, dan membentuk cara berpikir yang lebih baik. Prinsip
-                hidup, tanggung jawab, serta keseimbangan antara pengetahuan dan nilai-nilai
-                agama menjadi hal yang penting dalam menentukan langkah ke depan.
-              </p>
-
-              <div class="about-meta">
-                <div class="about-meta-list">
-                  <span>Sarjana Manajemen</span>
-                  <span class="about-sep" aria-hidden="true">·</span>
-                  <span>Universitas Bina Sarana Informatika</span>
-                  <span class="about-sep" aria-hidden="true">·</span>
-                  <span>Bisnis, Investasi &amp; Teknologi</span>
-                </div>
-
-                <button type="button" class="about-meta-cta" id="openContactInline">
-                  <span>Mari Terhubung</span>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="section-cue-row">
-            <button type="button" class="scroll-cue" data-scroll-to="beranda">
-              <span class="cue-arrow cue-arrow--up" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 19V5" />
-                  <path d="m5 12 7-7 7 7" />
-                </svg>
-              </span>
-              <span>Kembali ke Beranda</span>
-            </button>
-          </div>
+      <!-- QUICK METRICS STRIP -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 pt-8 border-t grid-line">
+        <div>
+          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">01 / STATUS</p>
+          <p class="font-semibold text-sm">HR Management &amp; Media</p>
         </div>
-      </section>
-    </main>
+        <div>
+          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">02 / PLATFORM</p>
+          <p class="font-semibold text-sm">INFOTRINK Ecosystem</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">03 / KERANGKA</p>
+          <p class="font-semibold text-sm">36 Unit Operasional (GEINA)</p>
+        </div>
+        <div>
+          <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-1">04 / DOMISILI</p>
+          <p class="font-semibold text-sm">Jakarta, Indonesia</p>
+        </div>
+      </div>
+    </section>
 
-    <footer class="site-footer">
-      &copy; <span id="yearNow"></span> Muhammad Fajri Munawar · Portofolio Pribadi
-    </footer>
+    <!-- HIGHLIGHT & FOKUS (VARIASI LAYOUT: BENTO / EDITORIAL) -->
+    <section id="fokus" class="max-w-6xl mx-auto px-6 py-20 border-b grid-line">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">
+            Struktur &amp; Pilar
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight">Highlight &amp; Fokus Utama</h2>
+        </div>
 
-    <!-- Contact Dialog Modal -->
-    <div class="modal-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
-      <div class="modal-panel">
-        <div class="modal-head">
-          <div>
-            <h3 class="modal-title" id="modalTitle">Hubungi Saya</h3>
-            <p class="modal-sub">Silakan pilih jalur komunikasi yang paling nyaman untuk Anda.</p>
-          </div>
-          <button type="button" class="modal-close" id="closeContactBtn" aria-label="Tutup jendela kontak">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
+        <!-- Switcher Layout -->
+        <div class="inline-flex border grid-line p-1 self-start">
+          <button type="button" onclick="switchLayout('bento')" id="btnBento" class="tab-active px-4 py-1.5 text-xs font-mono uppercase transition">
+            Bento Grid
+          </button>
+          <button type="button" onclick="switchLayout('list')" id="btnList" class="px-4 py-1.5 text-xs font-mono uppercase transition hover:opacity-70">
+            Editorial List
           </button>
         </div>
+      </div>
 
-        <div class="modal-list">
-          <div class="modal-item">
-            <a href="mailto:muhfajrimunawar@gmail.com" class="modal-item-link">
-              <span class="contact-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect width="20" height="16" x="2" y="4" rx="2" />
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-                </svg>
-              </span>
-              <span class="modal-item-meta">
-                <span class="modal-item-label">Email</span>
-                <span class="modal-item-value">muhfajrimunawar@gmail.com</span>
-              </span>
-            </a>
-            <button type="button" class="copy-btn" data-copy-text="muhfajrimunawar@gmail.com" data-copy-label="Email berhasil disalin">
-              Salin
-            </button>
+      <!-- View 1: Bento Grid -->
+      <div id="viewBento" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 border grid-line p-8 bg-neutral-50 dark:bg-surfaceDark flex flex-col justify-between min-h-[220px]">
+          <div class="flex justify-between items-start mb-6">
+            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">INFOTRINK.ONLINE / .ID</span>
+            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">Ecosystem</span>
           </div>
-
-          <div class="modal-item">
-            <a href="tel:+6282254512722" class="modal-item-link">
-              <span class="contact-icon" aria-hidden="true">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                  <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
-                </svg>
-              </span>
-              <span class="modal-item-meta">
-                <span class="modal-item-label">Telepon</span>
-                <span class="modal-item-value">0822-5451-2722</span>
-              </span>
-            </a>
-            <button type="button" class="copy-btn" data-copy-text="0822-5451-2722" data-copy-label="Nomor berhasil disalin">
-              Salin
-            </button>
+          <div>
+            <h3 class="text-2xl font-bold mb-2">INFOTRINK Digital Hub</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
+              Platform terintegrasi yang menyatukan inisiatif digital, portofolio, kanal media sosial, JRI Munawar Group, dan arsitektur GEINIA Nasional dalam satu gerbang yang terstruktur.
+            </p>
           </div>
         </div>
 
-        <a
-          href="https://wa.me/6282254512722"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="modal-wa-btn"
-        >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
-          </svg>
-          <span>Kirim Pesan WhatsApp</span>
-        </a>
+        <div class="border grid-line p-8 flex flex-col justify-between min-h-[220px]">
+          <div class="flex justify-between items-start mb-6">
+            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">COMMERCE</span>
+            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">Retail</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">Lindo Market</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Operasional toko daring komersial di platform Lazada dan ShopTokopedia, termasuk pengelolaan kampanye iklan berbayar.
+            </p>
+          </div>
+        </div>
+
+        <div class="border grid-line p-8 flex flex-col justify-between min-h-[200px]">
+          <div class="flex justify-between items-start mb-6">
+            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">ENTITY</span>
+            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">Group</span>
+          </div>
+          <div>
+            <h3 class="text-xl font-bold mb-2">JRI Munawar Group</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Struktur organisasi induk yang menaungi berbagai lini pengembangan proyek bisnis dan inisiatif digital mandiri.
+            </p>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 border grid-line p-8 flex flex-col justify-between min-h-[200px]">
+          <div class="flex justify-between items-start mb-6">
+            <span class="font-mono text-xs text-neutral-500 dark:text-neutral-400">PEOPLE OPS &amp; RESEARCH</span>
+            <span class="font-mono text-[10px] border grid-line px-2 py-0.5 uppercase">HR Management</span>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-2">Human Resources &amp; Biometric Systems</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-xl">
+              Berpengalaman sebagai HR Business Partner (HRBP), administrasi SDM &amp; penggajian, serta riset ilmiah mengenai dampak teknologi presensi biometrik pengenalan wajah terhadap kinerja pegawai.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- View 2: Editorial List -->
+      <div id="viewList" class="hidden border-t grid-line divide-y grid-line">
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+          <span class="md:col-span-2 font-mono text-xs text-neutral-500">01 / ECOSYSTEM</span>
+          <h3 class="md:col-span-4 text-lg font-bold">INFOTRINK Digital Hub</h3>
+          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
+            Hub digital terpadu (infotrink.online / infotrink.id) untuk mengintegrasikan seluruh proyek, media sosial, dan identitas profesional.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+          <span class="md:col-span-2 font-mono text-xs text-neutral-500">02 / COMMERCE</span>
+          <h3 class="md:col-span-4 text-lg font-bold">Lindo Market</h3>
+          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
+            Operasional storefront e-commerce aktif pada ekosistem Lazada Seller Center dan ShopTokopedia.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+          <span class="md:col-span-2 font-mono text-xs text-neutral-500">03 / ENTITY</span>
+          <h3 class="md:col-span-4 text-lg font-bold">JRI Munawar Group</h3>
+          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
+            Payung organisasi dan pengembangan inisiatif bisnis di dalam ekosistem INFOTRINK.
+          </p>
+        </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline">
+          <span class="md:col-span-2 font-mono text-xs text-neutral-500">04 / HR OPS</span>
+          <h3 class="md:col-span-4 text-lg font-bold">Human Resources &amp; Biometric Systems</h3>
+          <p class="md:col-span-6 text-sm text-neutral-600 dark:text-neutral-400">
+            Praktik HR Business Partner, manajemen data karyawan, serta penelitian akademik kinerja pegawai di LPP TVRI Jakarta.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWCASE PROYEK & PROTOTIPE WEB -->
+    <section id="karya" class="max-w-6xl mx-auto px-6 py-20 border-b grid-line">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">
+            Arsip Pilihan
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight">Proyek, Prototipe &amp; Riset</h2>
+        </div>
+
+        <!-- Filter Kategori -->
+        <div class="flex flex-wrap gap-2" id="filterBar">
+          <button type="button" data-filter="all" class="filter-btn tab-active px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition">Semua</button>
+          <button type="button" data-filter="prototype" class="filter-btn px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition hover:bg-neutral-100 dark:hover:bg-surfaceDark">Web Prototype</button>
+          <button type="button" data-filter="ecosystem" class="filter-btn px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition hover:bg-neutral-100 dark:hover:bg-surfaceDark">Ekosistem</button>
+          <button type="button" data-filter="research" class="filter-btn px-3.5 py-1.5 text-xs font-mono uppercase border grid-line transition hover:bg-neutral-100 dark:hover:bg-surfaceDark">Riset</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projectGrid">
+        <!-- Card 1 -->
+        <article data-category="prototype" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
+          onclick="openModal('ASETKU — Digital Asset Vault', 'Web Prototype • 2026', 'Prototipe web single-file untuk manajemen aset digital pribadi yang dilengkapi dasbor berkategori, galeri multi-gambar (hingga 7 foto), pemutar video layar penuh, penyimpanan lokal (localStorage), dan kontrol anti-indeks mesin pencari.')">
+          <div>
+            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+              <span>WEB PROTOTYPE</span>
+              <span>2026</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">ASETKU Digital Vault</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Aplikasi web penyimpanan &amp; kurasi aset pribadi single-file dengan galeri terstruktur dan kontrol privasi lokal.
+            </p>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-category="ecosystem" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
+          onclick="openModal('GEINA / GEINIA Nasional', 'Kerangka Organisasi • 2026', 'Struktur kerangka kerja organisasi dengan 36 unit operasional. Dilengkapi prototipe halaman korporat, portal industri nasional, dan kartu identitas digital lanskap berbasis HTML & CSS murni.')">
+          <div>
+            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+              <span>EKOSISTEM &amp; STRUKTUR</span>
+              <span>2026</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">GEINA / GEINIA Nasional</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Arsitektur sistem 36 unit operasional beserta rangkaian prototipe portal web &amp; kartu identitas digital.
+            </p>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-category="prototype" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
+          onclick="openModal('Dual-Gateway &quot;2 Pintu&quot;', 'Web Prototype • 2026', 'Halaman arahan (landing page) minimalis duotone ketat yang berfungsi sebagai gerbang ganda menghubungkan langsung ke infotrink.online dan hub personal sekunder.')">
+          <div>
+            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+              <span>WEB PROTOTYPE</span>
+              <span>2026</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Dual-Gateway "2 Pintu"</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Landing page duotone kontras tinggi sebagai pintu masuk ganda menuju INFOTRINK dan hub personal.
+            </p>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
+        </article>
+
+        <!-- Card 4 -->
+        <article data-category="research" class="project-card border grid-line p-8 hover:border-neutral-900 dark:hover:border-white transition cursor-pointer flex flex-col justify-between min-h-[240px]"
+          onclick="openModal('Riset Teknologi Biometrik LPP TVRI', 'Skripsi &amp; Publikasi JCPA • 2026', 'Penelitian kualitatif deskriptif di Kantor Pusat LPP TVRI Jakarta Pusat mengenai implementasi presensi biometrik face recognition terhadap kinerja pegawai. Dipublikasikan pada Journal of Creative Power and Ambition (JCPA).')">
+          <div>
+            <div class="flex justify-between font-mono text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+              <span>RISET &amp; PUBLIKASI</span>
+              <span>2026</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">Biometric Attendance &amp; Employee Performance</h3>
+            <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Studi kasus di Kantor Pusat LPP TVRI Jakarta yang dipublikasikan di Journal of Creative Power and Ambition (JCPA).
+            </p>
+          </div>
+          <span class="font-mono text-xs uppercase tracking-wider mt-6 inline-block underline underline-offset-4">Lihat Detail</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- KREDENSIAL & PERJALANAN -->
+    <section id="kredensial" class="max-w-6xl mx-auto px-6 py-20 border-b grid-line">
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-[0.2em] text-neutral-500 dark:text-neutral-400 mb-2">
+          Rekam Jejak
+        </p>
+        <h2 class="text-3xl font-bold tracking-tight">Kredensial &amp; Pengalaman</h2>
+      </div>
+
+      <div class="border-t grid-line divide-y grid-line">
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">2026 — SEKARANG</div>
+          <div class="md:col-span-5 font-semibold">Founder &amp; Principal Architect</div>
+          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">INFOTRINK Ecosystem &amp; JRI Munawar Group</div>
+        </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">S/D MEI 2026</div>
+          <div class="md:col-span-5 font-semibold">HR Business Partner (HRBP)</div>
+          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">Pengelolaan SDM, administrasi kepegawaian &amp; operasional</div>
+        </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">PENDIDIKAN</div>
+          <div class="md:col-span-5 font-semibold">S1 Manajemen</div>
+          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">Universitas Bina Sarana Informatika (UBSI)</div>
+        </div>
+        <div class="py-6 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6">
+          <div class="md:col-span-3 font-mono text-xs text-neutral-500 dark:text-neutral-400">SERTIFIKASI</div>
+          <div class="md:col-span-5 font-semibold">Kompetensi Profesional &amp; Magang</div>
+          <div class="md:col-span-4 text-sm text-neutral-600 dark:text-neutral-400">MSDM, General Pemasaran, Riset Pasar, Rakamin Academy</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="max-w-6xl mx-auto px-6 py-12">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div>
+        <p class="font-bold text-sm uppercase tracking-wider">Muhammad Fajri Munawar</p>
+        <p class="font-mono text-xs text-neutral-500 dark:text-neutral-400 mt-1">
+          &copy; 2026 INFOTRINK. All rights reserved.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 font-mono text-xs uppercase tracking-wider">
+        <a href="https://youtube.com/@jrimunawar.028" target="_blank" rel="noopener" class="hover:opacity-60 transition">YouTube</a>
+        <a href="https://tiktok.com/@jrimunawar028" target="_blank" rel="noopener" class="hover:opacity-60 transition">TikTok</a>
+        <a href="https://x.com/Jri_munawar" target="_blank" rel="noopener" class="hover:opacity-60 transition">X / Twitter</a>
+        <a href="https://threads.net/@jri_munawar" target="_blank" rel="noopener" class="hover:opacity-60 transition">Threads</a>
       </div>
     </div>
+  </footer>
 
-    <!-- Subtle toast notification -->
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- MODAL DETAIL PROYEK -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-surfaceDark border grid-line max-w-lg w-full p-8">
+      <div class="flex justify-between items-start mb-4">
+        <p id="modalMeta" class="font-mono text-xs text-neutral-500 dark:text-neutral-400 uppercase"></p>
+        <button type="button" onclick="closeModal()" class="font-mono text-xs border grid-line px-2 py-1 hover:bg-neutral-100 dark:hover:bg-neutral-800">
+          TUTUP
+        </button>
+      </div>
+      <h3 id="modalTitle" class="text-2xl font-bold mb-4"></h3>
+      <p id="modalDesc" class="text-sm text-neutral-600 dark:text-neutral-300 leading-relaxed"></p>
+    </div>
+  </div>
 
-    <script>
-      (function () {
-        document.documentElement.classList.add('js-ready');
+  <!-- INTERACTIVE SCRIPT -->
+  <script>
+    // Toggle Theme (Light / Deep Midnight)
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
 
-        const sections = Array.from(document.querySelectorAll('.portfolio-section'));
-        const sectionIds = sections.map((s) => s.id);
-        const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
-        const railBtns = Array.from(document.querySelectorAll('[data-rail]'));
-        const scrollProgress = document.getElementById('scrollProgress');
-        const siteHeader = document.getElementById('siteHeader');
-        const yearNow = document.getElementById('yearNow');
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      themeToggle.textContent = htmlEl.classList.contains('dark') ? 'LIGHT' : 'MIDNIGHT';
+    });
 
-        const railPrev = document.getElementById('railPrev');
-        const railNext = document.getElementById('railNext');
+    // Switch Layout (Bento Grid vs Editorial List)
+    function switchLayout(mode) {
+      const viewBento = document.getElementById('viewBento');
+      const viewList = document.getElementById('viewList');
+      const btnBento = document.getElementById('btnBento');
+      const btnList = document.getElementById('btnList');
 
-        const contactModal = document.getElementById('contactModal');
-        const openContactBtn = document.getElementById('openContactBtn');
-        const openContactInline = document.getElementById('openContactInline');
-        const closeContactBtn = document.getElementById('closeContactBtn');
-        const toastEl = document.getElementById('toast');
+      if (mode === 'bento') {
+        viewBento.classList.remove('hidden');
+        viewList.classList.add('hidden');
+        btnBento.classList.add('tab-active');
+        btnList.classList.remove('tab-active');
+      } else {
+        viewBento.classList.add('hidden');
+        viewList.classList.remove('hidden');
+        btnList.classList.add('tab-active');
+        btnBento.classList.remove('tab-active');
+      }
+    }
 
-        if (yearNow) {
-          yearNow.textContent = String(new Date().getFullYear());
-        }
+    // Filter Proyek
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
 
-        let currentIndex = 0;
-        let toastTimer = null;
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('tab-active'));
+        btn.classList.add('tab-active');
 
-        function showToast(message) {
-          if (!toastEl) return;
-          toastEl.textContent = message;
-          toastEl.classList.add('is-visible');
-          if (toastTimer) clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => {
-            toastEl.classList.remove('is-visible');
-          }, 2200);
-        }
-
-        function updateActiveNav(id) {
-          const idx = sectionIds.indexOf(id);
-          if (idx !== -1) currentIndex = idx;
-
-          navLinks.forEach((link) => {
-            if (link.getAttribute('data-nav') === id) {
-              link.setAttribute('aria-current', 'true');
-            } else {
-              link.removeAttribute('aria-current');
-            }
-          });
-
-          railBtns.forEach((btn) => {
-            if (btn.getAttribute('data-rail') === id) {
-              btn.setAttribute('aria-current', 'true');
-            } else {
-              btn.removeAttribute('aria-current');
-            }
-          });
-        }
-
-        function scrollToSection(id) {
-          const target = document.getElementById(id);
-          if (!target) return;
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          updateActiveNav(id);
-        }
-
-        function scrollByStep(delta) {
-          const nextIdx = Math.max(0, Math.min(sections.length - 1, currentIndex + delta));
-          if (sections[nextIdx]) {
-            scrollToSection(sections[nextIdx].id);
-          }
-        }
-
-        // Scroll progress bar & header polish
-        function handleScroll() {
-          const scrollTop = window.scrollY || document.documentElement.scrollTop;
-          const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-          const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
-
-          if (scrollProgress) {
-            scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-          }
-          if (siteHeader) {
-            siteHeader.classList.toggle('is-scrolled', scrollTop > 24);
-          }
-        }
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
-
-        // Active section tracking & reveal animations
-        if ('IntersectionObserver' in window) {
-          const sectionObserver = new IntersectionObserver(
-            (entries) => {
-              let best = null;
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  if (!best || entry.intersectionRatio > best.intersectionRatio) {
-                    best = entry;
-                  }
-                }
-              });
-              if (best) {
-                updateActiveNav(best.target.id);
-              }
-            },
-            { threshold: [0.35, 0.55, 0.75] }
-          );
-
-          sections.forEach((sec) => sectionObserver.observe(sec));
-
-          const revealEls = document.querySelectorAll('.reveal');
-          const revealObserver = new IntersectionObserver(
-            (entries, observer) => {
-              entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                  entry.target.classList.add('is-visible');
-                  observer.unobserve(entry.target);
-                }
-              });
-            },
-            { threshold: 0.12 }
-          );
-
-          revealEls.forEach((el) => revealObserver.observe(el));
-        } else {
-          document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
-        }
-
-        // Click / tap handlers for navigation & cues
-        document.querySelectorAll('[data-scroll-to]').forEach((el) => {
-          el.addEventListener('click', (e) => {
-            const targetId = el.getAttribute('data-scroll-to');
-            if (targetId) {
-              e.preventDefault();
-              scrollToSection(targetId);
-            }
-          });
-        });
-
-        navLinks.forEach((link) => {
-          link.addEventListener('click', (e) => {
-            const targetId = link.getAttribute('data-nav');
-            if (targetId) {
-              e.preventDefault();
-              scrollToSection(targetId);
-            }
-          });
-        });
-
-        railBtns.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-rail');
-            if (targetId) scrollToSection(targetId);
-          });
-        });
-
-        if (railPrev) railPrev.addEventListener('click', () => scrollByStep(-1));
-        if (railNext) railNext.addEventListener('click', () => scrollByStep(1));
-
-        // Contact Modal
-        let lastFocusedEl = null;
-
-        function openModal() {
-          if (!contactModal) return;
-          lastFocusedEl = document.activeElement;
-          contactModal.classList.add('is-open');
-          contactModal.setAttribute('aria-hidden', 'false');
-          document.body.style.overflow = 'hidden';
-          setTimeout(() => closeContactBtn && closeContactBtn.focus(), 60);
-        }
-
-        function closeModal() {
-          if (!contactModal) return;
-          contactModal.classList.remove('is-open');
-          contactModal.setAttribute('aria-hidden', 'true');
-          document.body.style.overflow = '';
-          if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
-            lastFocusedEl.focus();
-          }
-        }
-
-        if (openContactBtn) openContactBtn.addEventListener('click', openModal);
-        if (openContactInline) openContactInline.addEventListener('click', openModal);
-        if (closeContactBtn) closeContactBtn.addEventListener('click', closeModal);
-
-        if (contactModal) {
-          contactModal.addEventListener('click', (e) => {
-            if (e.target === contactModal) closeModal();
-          });
-        }
-
-        // Copy to clipboard helper
-        async function copyValue(text, label) {
-          try {
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-              await navigator.clipboard.writeText(text);
-            } else {
-              const input = document.createElement('textarea');
-              input.value = text;
-              input.style.position = 'fixed';
-              input.style.opacity = '0';
-              document.body.appendChild(input);
-              input.select();
-              document.execCommand('copy');
-              document.body.removeChild(input);
-            }
-            showToast(label || 'Berhasil disalin');
-          } catch (_) {
-            showToast('Gagal menyalin');
-          }
-        }
-
-        document.querySelectorAll('[data-copy-text]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const text = btn.getAttribute('data-copy-text');
-            const label = btn.getAttribute('data-copy-label');
-            if (text) copyValue(text, label);
-          });
-        });
-
-        // Keyboard navigation across sections (Arrow keys, PageUp/Down, Space, Home, End, 1/2, Esc)
-        document.addEventListener('keydown', (e) => {
-          const modalOpen = contactModal && contactModal.classList.contains('is-open');
-
-          if (e.key === 'Escape') {
-            if (modalOpen) {
-              e.preventDefault();
-              closeModal();
-            }
-            return;
-          }
-
-          if (modalOpen) return;
-
-          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
-          const isInteractive = tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'button' || tag === 'a';
-
-          if (e.key === 'PageDown' || e.key === 'ArrowDown') {
-            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-            // Allow normal smooth jump between portfolio slides on tall desktop viewports
-            if (window.innerWidth >= 900) {
-              e.preventDefault();
-              scrollByStep(1);
-            }
-          } else if (e.key === 'PageUp' || e.key === 'ArrowUp') {
-            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
-            if (window.innerWidth >= 900) {
-              e.preventDefault();
-              scrollByStep(-1);
-            }
-          } else if (e.key === ' ' && !isInteractive) {
-            e.preventDefault();
-            scrollByStep(e.shiftKey ? -1 : 1);
-          } else if (e.key === 'Home' && !isInteractive) {
-            e.preventDefault();
-            scrollToSection(sectionIds[0]);
-          } else if (e.key === 'End' && !isInteractive) {
-            e.preventDefault();
-            scrollToSection(sectionIds[sectionIds.length - 1]);
-          } else if (e.key === '1' && !isInteractive) {
-            scrollToSection('beranda');
-          } else if (e.key === '2' && !isInteractive) {
-            scrollToSection('tentang-saya');
+        const filter = btn.dataset.filter;
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
           }
         });
-      })();
-    </script>
-  </body>
-</html>
+      });
+    });
+
+    // Modal Logic
+    const modal = document.getElementById('projectModal');
+    function openModal(title, meta, desc) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMeta').textContent = meta;
+      document.getElementById('modalDesc').textContent = desc;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList
